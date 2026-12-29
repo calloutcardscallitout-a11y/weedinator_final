@@ -6,11 +6,33 @@ table, th, td {
 
 h1 {
   color: #965201;
-  text-align: center;
+  text-align: left;
   font-family: Arial, sans-serif;
   font-size: 36 px;
 }
 
 .hero-section {
-  background-color: #FFD54F
+  background-color: #FFD54F;
+  display: flex;
+  align-items: left;
+  justify-content: space-between;
+
+  background: linear-gradient(
+    90 deg,
+    #FFD54F 0%,
+    #FFD54F 50%,
+    #FFD54F 75%,
+    #FFD54F 100%
+  );
+
+}
+
+.banner-image {
+  max-width: 100%;
+  height: auto;
+}
+
+.navbar {
+  background-color: #FFD54F;
+  justify-content: space-between;
 }
