@@ -10,6 +10,7 @@ function Navbar() {
             <div className="navbar-links">
                 <Link to="/">Home</Link>
                 <Link to="/report">Report Weeds</Link>
+                <Link to="/weedmap">Locate Weeds</Link>
                 <Link to="/volunteer">Volunteer</Link>
                 <Link to="/contractor">Get paid to remove weeds</Link>
                 <Link to="/requestweedremoval">Request Weed Removal</Link>
