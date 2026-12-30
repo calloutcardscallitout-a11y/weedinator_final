@@ -1,9 +1,28 @@
+import {useState, useEffect} from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import Report from './report';
+
+import { supabase } from '../supabase';
 
 
 function WeedMap() {
+    const [reports, setReports] = useState<any[]>([]);
+    useEffect(() => {
+        async function fetchReports() {
+            const { data, error } = await supabase
+                .from('weed_reports')
+                .select('*');
+            if (error) {
+                console.error('Error occured when fetching reports', error);
+                return;
+            }
+
+            setReports(data || []);
+        }
+        fetchReports();
+
+    }, []);
+
     return (
         <div>
             <MapContainer 
@@ -16,6 +35,8 @@ function WeedMap() {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
 
+                {reports.map((report) => (
+
                 <Marker key={report.id} position={[report.latitude, report.longitude]}>
                     <Popup>
                         <h3>{report.weedType}</h3>
@@ -26,7 +47,7 @@ function WeedMap() {
                         <p>{report.notes}</p>
                     </Popup>
                 </Marker>
-
+                ))}
 
             </MapContainer>
             <p>Total weed reports: {reports.length}</p>
