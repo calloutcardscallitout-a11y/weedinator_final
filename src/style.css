@@ -43,6 +43,15 @@ h1 {
   --text: #965201;
   --scrolled-text:  #96520180;
   --border: rgba(150, 82, 1, 0.5);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.navbar a {
+  color: #965201;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  font-family: inherit;
 }
 
 .navbar_btn {
