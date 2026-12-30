@@ -13,6 +13,7 @@ function Navbar() {
                 <Link to="/volunteer">Volunteer</Link>
                 <Link to="/contractor">Get paid to remove weeds</Link>
                 <Link to="/requestweedremoval">Request Weed Removal</Link>
+                <Link to="/messages">Messages</Link>
                 <Link to="/triage">Priority Reports</Link>
                 <Link to="/login">Login</Link>
             </div>
