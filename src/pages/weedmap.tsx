@@ -1,5 +1,6 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import Report from './report';
 
 
 function WeedMap() {
@@ -15,14 +16,20 @@ function WeedMap() {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
 
-                <Marker position={[-35.2809, 149.1300]}>
+                <Marker key={report.id} position={[report.latitude, report.longitude]}>
                     <Popup>
-                        A sample weed report location.
+                        <h3>{report.weedType}</h3>
+                        <p><strong>Area Size:</strong> {report.area}</p>
+                        <p><strong>Danger:</strong> {report.danger}</p>
+                        <p><strong>Priority:</strong> {report.priority} </p>
+                        <p><strong>Status:</strong> {report.status}</p>
+                        <p>{report.notes}</p>
                     </Popup>
                 </Marker>
 
 
             </MapContainer>
+            <p>Total weed reports: {reports.length}</p>
         </div>
     )
 }
