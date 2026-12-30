@@ -51,7 +51,7 @@ h1 {
   color: #965201;
   text-decoration: none;
   padding: 0.5rem 1rem;
-  font-family: inherit;
+  font-family: Arial, sans-serif;;
 }
 
 .navbar_btn {
@@ -59,6 +59,6 @@ h1 {
   border-radius: 8px;
   font-size: 1rem;
   cursor: pointer;
-  font-family: inherit;
+  font-family: Arial, sans-serif;
   transition: all 0.4s;
 }
