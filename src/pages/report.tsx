@@ -5,7 +5,7 @@ function Report() {
         <div>
             <h1>Report a weed spotting on public land</h1>
             <h2>Please fill out the form below to document a weed sighting</h2>
-            <form onSubmit={submitReport}>
+            <form onSubmit={ submitReport }>
                 <h3>Type of weed:</h3>
                 <input type="text" name="weedType" />
                 <h3>Location:</h3>
