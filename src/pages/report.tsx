@@ -1,6 +1,22 @@
 import { useState } from 'react';
-
+import { type FormEvent } from 'react';
+import { supabase } from '../supabase';
 function Report() {
+    async function submitReport(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        const formData = new FormData(event.currentTarget);
+
+        const location = formData.get('location') as string;
+        const description = formData.get('description') as string;
+        const priority = formData.get('priority') as string;
+
+        const { data } = await supabase
+            .from('reports')
+            .insert([{ location: location, description: description, priority:priority 
+
+            }]);
+    }
     return (
         <div>
             <h1>Report a weed spotting on public land</h1>
