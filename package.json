@@ -5,6 +5,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/server": "^1.10.0",
     "@supabase/supabase-js": "^2.121.0",
     "leaflet": "^1.9.4",
     "react": "^19.3.1",
