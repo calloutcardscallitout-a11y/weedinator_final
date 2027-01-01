@@ -1,9 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import LocationSearch from '../components/LocationSearch';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
-function MapController({ location }: any) {
+type SelectedLocation = {
+    address: string;
+    latitude: number;
+    longitude: number;
+};
+
+function MapController({ location }: { location: SelectedLocation | null }) {
     const map = useMap();
     useEffect(() => {
         if (location) {
@@ -18,7 +24,12 @@ function MapController({ location }: any) {
 }
 
 function RequestWeedRemoval() {
-    const [selectedLocation, setSelectedLocation] = useState<any>(null);
+    const [selectedLocation, setSelectedLocation] = useState<SelectedLocation | null>(null);
+
+    function submitRequest(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+    }
+
     return (
         <div>
             <h1>Request Weed Removal</h1>
@@ -42,15 +53,13 @@ function RequestWeedRemoval() {
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
 
-                    {setLocation.map((setLocation) => (
-
-                    <Marker key={setLocation.id} position={[setLocation.latitude, setLocation.longitude]}>
+                    {selectedLocation && (
+                    <Marker position={[selectedLocation.latitude, selectedLocation.longitude]}>
                         <Popup>
                             {selectedLocation.address}
-                    
                         </Popup>
                     </Marker>
-                    ))}
+                    )}
 
                 </MapContainer>
                 <h3>Estimated Area Size: </h3>
