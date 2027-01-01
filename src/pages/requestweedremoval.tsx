@@ -34,7 +34,7 @@ function RequestWeedRemoval() {
         <div>
             <h1>Request Weed Removal</h1>
             <h2>Please note that you can only request weed removal on private land if you either own the land or have permission from the owner.</h2>
-            <form onSubmit={ submitRequest }>
+            <form name="jobadverts" onSubmit={ submitRequest }>
 
                 <h3>Request Title: </h3>
                 <input type="text" name="requestTitle" />
@@ -63,6 +63,7 @@ function RequestWeedRemoval() {
                     )}
 
                 </MapContainer>
+                <input type="text" name="selectedLocation" />
                 <h3>Estimated Area Size: </h3>
                 <input type="text" name="requestAreaSize" />
                 <h3>Description: </h3>
