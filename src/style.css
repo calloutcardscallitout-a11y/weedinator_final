@@ -62,3 +62,7 @@ h1 {
   font-family: Arial, sans-serif;
   transition: all 0.4s;
 }
+
+.bg {
+  background-color: #FFE8A1
+}
