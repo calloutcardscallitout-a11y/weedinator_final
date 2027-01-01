@@ -11,7 +11,7 @@ function LocationSearch({ onSelect }: any) {
             return;
         }
 
-        const response = await fetch(`https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(value)}&filter=countrycode:au&limit=5&apiKey=${import.meta.env.VITE_GEOAPIFY_API_KEY}`
+        const response = await fetch(`https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(value)}&filter=countrycode:au&limit=5&apiKey=${import.meta.env.GEOAPIFY_API_KEY}`
         );
 
         const data = await response.json();
