@@ -40,13 +40,14 @@ function RequestWeedRemoval() {
                 <input type="text" name="requestTitle" />
                 <h3>Location: </h3>
                 <p>If you are not willing to put your address on the location, select a town/city/suburb in the general location of the weed removal.</p>
+                <LocationSearch onSelect={setSelectedLocation} />
                 <MapContainer 
                     center={[-35.2809, 149.1300]}
                     zoom={12}
                     style={{height: '550px', width: '100%'}}
 
                 >
-                    <LocationSearch onSelect={setSelectedLocation} />
+                    
                     <MapController location={selectedLocation} />
                     <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -68,7 +69,7 @@ function RequestWeedRemoval() {
                 <input type="text" name="requestDescription" />
 
             </form>
-            <button onClick={() => window.location.href = 'https://forms.gle/7k6g5v1x9Z8y4z3R9'}>Sign up to volunteer</button>
+            <button onClick={() => window.location.href = 'https://forms.gle/7k6g5v1x9Z8y4z3R9'}>Post advert requesting weed removal</button>
         </div>
     )
 }
