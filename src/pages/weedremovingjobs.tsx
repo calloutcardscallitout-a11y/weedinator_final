@@ -10,4 +10,4 @@ function FindWeedRemoval() {
     )
 }
 
-export default Signup;
+export default FindWeedRemoval;

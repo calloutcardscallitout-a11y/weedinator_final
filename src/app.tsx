@@ -9,6 +9,8 @@ import Contractor from './pages/contractor';
 import RequestWeedRemoval from './pages/requestweedremoval';
 import PriorityReports from './pages/triage';
 import Login from './pages/login';
+import FindWeedRemoval from './pages/weedremovingjobs';
+import Messages from './pages/messages';
 
 function App() {
     return (
@@ -22,6 +24,8 @@ function App() {
                 <Route path="/volunteer" element={<Volunteer />} />
                 <Route path="/contractor" element={<Contractor />} />
                 <Route path="/requestweedremoval" element={<RequestWeedRemoval />} />
+                <Route path="/weedremovingjobs" element={<FindWeedRemoval />} />
+                <Route path="/messages" element={<Messages />} />
                 <Route path="/triage" element={<PriorityReports />} />
                 <Route path="/login" element={<Login />} />
             </Routes>
